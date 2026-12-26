@@ -587,6 +587,14 @@
     #timerWrap .bar{height:10px}
   }
 
+  a.ovHome{
+    display:block;width:max-content;margin:14px auto 0;padding:6px 14px;border-radius:999px;
+    font-size:12px;line-height:1;color:#8fa9b3;text-decoration:none;
+    border:1px solid #25343c;background:rgba(10,17,21,.6);transition:.18s;
+  }
+  a.ovHome:hover{color:#e7f3f7;border-color:#456370}
+  #pause #pHome{background:rgba(20,30,37,.9);border-color:#26333c;color:#8fa4ad;font-weight:500}
+  #pause #pHome:hover{color:#e7f3f7;border-color:#456370}
 </style>
 </head>
 <body>
@@ -738,6 +746,7 @@
       <div class="pBtns">
         <button id="pResume">继续</button>
         <button id="pQuit">回到开头</button>
+        <button id="pHome">回首页</button>
       </div>
     </div>
   </div>
@@ -9414,7 +9423,8 @@
     const statHtml = stats ? '<div class="stats2">' + stats.map(s =>
       `<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('') + '</div>' : '';
     ov.innerHTML = `<div class="card"><div class="title">${title}</div>
-      <p>${text}</p>${body || ''}${statHtml}<div class="choices"></div></div>`;
+      <p>${text}</p>${body || ''}${statHtml}<div class="choices"></div>
+      <a class="ovHome" href="./">← 回首页</a></div>`;
     const row = ov.querySelector('.choices');
     if(buttons.some(b => String(b.label).length > 7)) row.classList.add('wide');
     buttons.forEach(b => {
@@ -10446,6 +10456,7 @@
   $('pauseBtn').onclick = () => togglePause(true);
   $('pResume').onclick = () => togglePause(false);
   $('pQuit').onclick = () => { togglePause(false); location.reload(); };
+  $('pHome').onclick = () => { location.href = './'; };
 
   $('pBright').oninput = e => {
     const v = +e.target.value;
